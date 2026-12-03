@@ -13,6 +13,36 @@ import numpy as np
 
 _FRAME_TXT_RE = re.compile(r"^.+_(\d+)\.txt$")
 
+_BUNDLED_WEIGHTS = {
+    "macaque": os.path.join("yolov5_model_files", "train", "yolov5s_v6_img640", "weights", "best.pt"),
+    "face": os.path.join("yolov5_model_files", "train", "face_datav6_img640", "weights", "best.pt"),
+}
+
+
+def get_model_weights(model="macaque"):
+    """
+    Return the absolute path to a bundled YOLOv5 weights file.
+
+    Parameters
+    ----------
+    model : str, optional
+        Model name: ``'macaque'`` (full-body macaque detector, default) or
+        ``'face'`` (macaque face detector).
+
+    Returns
+    -------
+    str
+        Absolute path to the ``best.pt`` weights file.
+    """
+    if model not in _BUNDLED_WEIGHTS:
+        available = ", ".join(sorted(_BUNDLED_WEIGHTS))
+        raise ValueError(f"Unknown model {model!r}. Available bundled models: {available}")
+    package_dir = os.path.dirname(os.path.abspath(__file__))
+    weights_path = os.path.join(package_dir, _BUNDLED_WEIGHTS[model])
+    if not os.path.isfile(weights_path):
+        raise FileNotFoundError(f"Bundled weights file not found: {weights_path}")
+    return weights_path
+
 
 def _iter_detection_files(txtdirpath):
     """Yield (filename, frame_idx) pairs for valid YOLO detection .txt files."""
@@ -91,7 +121,17 @@ def get_crop_coord_list(txtdirpath, videofile, numberofframes):
 
 def macaquedetector3000(detect_script, weights, stride, basedir, source_video,
                         device='0', iou_thres=0.5, max_det=2):
-    """Run YOLOv5 detection on video."""
+    """
+    Run YOLOv5 detection on a video.
+
+    ``weights`` may be a path to a ``.pt`` file, a bundled model name
+    (``'macaque'`` or ``'face'``), or ``None`` (defaults to bundled ``'macaque'``).
+    """
+    if weights is None:
+        weights = get_model_weights("macaque")
+    elif weights in _BUNDLED_WEIGHTS:
+        weights = get_model_weights(weights)
+
     cmd = [
         sys.executable,
         str(detect_script),

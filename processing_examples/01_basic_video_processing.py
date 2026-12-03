@@ -48,9 +48,9 @@ if __name__ == "__main__":
     # Example usage
     input_video = "path/to/your/input.mp4"
     output_dir = "path/to/output/directory"
-    weights_path = "path/to/yolov5/weights.pt"
+    weights_path = detection.get_model_weights("macaque")  # or "face", or a custom .pt path
     detect_script_path = "path/to/yolov5/detect.py"
-    stride=3 # this value works fine in practice
+    stride = 3  # this value works fine in practice
 
     output_video = process_video(input_video, output_dir, weights_path, detect_script_path, stride)
     print(f"Processing complete. Output video saved to: {output_video}") 
