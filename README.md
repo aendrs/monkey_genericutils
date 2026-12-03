@@ -1,6 +1,6 @@
 # Monkey Generic Utils
 
-A Python package for processing and analyzing monkey behavioral videos, with a focus on video transformation, YOLOv5 detection, cropping/stabilization, and behavioral clip extraction.
+A Python package for processing and analyzing macaque behavioral videos, with a focus on video transformation, YOLOv5 detection, cropping/stabilization, and behavioral clip extraction.
 
 ## Features
 
