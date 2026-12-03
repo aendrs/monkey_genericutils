@@ -2,7 +2,6 @@
 Example script demonstrating basic video processing operations using monkey_genericutils.
 """
 
-import os
 from monkey_genericutils import video_processing, detection, cropping
 
 def process_video(input_video, output_dir, weights_path, detect_script_path, stride=1):
